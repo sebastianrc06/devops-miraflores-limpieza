@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miraflores Limpia · Sistema de Reportes y Clasificación Operativa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-accent-top"></div>
+
+  <!-- Barra institucional superior -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 6V12C4 17.55 7.42 22.74 12 24C16.58 22.74 20 17.55 20 12V6L12 2Z" fill="#14532D"/>
+            <path d="M9 12.5L11 14.5L15.5 10" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-kicker">MUNICIPALIDAD DISTRITAL DE MIRAFLORES · SIMULACIÓN ACADÉMICA</span>
+          <h1 class="brand-title">Centro de Reportes de Limpieza Pública</h1>
+        </div>
+      </div>
+
+      <div class="topbar-badges">
+        <span class="pill pill-gold">Prototipo Universitario · UCH</span>
+        <span class="pill pill-green" id="connectionBadge">
+          <span class="dot"></span> Listo para envío POST
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout-wrapper">
+    <!-- Banner de aviso académico -->
+    <section class="academic-banner" role="note">
+      <div class="banner-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="#92400E" stroke-width="2"/>
+          <path d="M12 8V12M12 16H12.01" stroke="#92400E" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="banner-text">
+        <strong>Entorno de Simulación Académica (Datos Sintéticos):</strong> Este portal corresponde al laboratorio de Desarrollo de Operaciones de Software (Ciclo VIII · 2026-II). No ingrese datos personales reales; las credenciales permanecen aisladas en el servidor de integración (n8n).
+      </div>
+    </section>
+
+    <!-- Grid principal de 2 columnas -->
+    <div class="main-grid">
+      <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+      <section class="card form-card">
+        <div class="card-header">
+          <div>
+            <h2>Registrar incidencia operativa</h2>
+            <p>Complete los datos del reporte. El sistema asignará prioridad, cola y fecha límite en hora de Lima.</p>
+          </div>
+          <!-- Presets rápidos para agilizar pruebas del examen -->
+          <div class="presets-bar" aria-label="Cargar casos de prueba">
+            <span class="presets-label">Pruebas rápidas:</span>
+            <button type="button" class="chip-btn" data-preset="P01">P01 (4 bolsas)</button>
+            <button type="button" class="chip-btn" data-preset="P02">P02 (5 bolsas)</button>
+            <button type="button" class="chip-btn" data-preset="P03">P03 (Obstrucción)</button>
+            <button type="button" class="chip-btn" data-preset="P04">P04 (Voluminoso)</button>
+            <button type="button" class="chip-btn" data-preset="P05">P05 (Omisión)</button>
+            <button type="button" class="chip-btn chip-warn" data-preset="P06">P06 (Surquillo)</button>
+            <button type="button" class="chip-btn chip-warn" data-preset="P07">P07 (M03 Inactivo)</button>
+          </div>
+        </div>
+
+        <form id="reportForm" novalidate>
+          <!-- Bloque 1: Trazabilidad e Idempotencia -->
+          <div class="section-block">
+            <div class="section-title">
+              <span class="step-num">1</span>
+              <span>Identificador único de solicitud (Idempotencia)</span>
+            </div>
+
+            <div class="field-group">
+              <label for="request_id">Request ID (UUID v4)</label>
+              <div class="uuid-control">
+                <input type="text" id="request_id" name="request_id" readonly />
+                <button type="button" id="btnCopyUuid" class="btn-icon" title="Copiar UUID">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                    <path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                  <span id="copyLabel">Copiar</span>
+                </button>
+                <button type="button" id="btnNewUuid" class="btn-outline">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C15.3019 3 18.1885 4.77814 19.7545 7.42909M21 3V8H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Nuevo UUID
+                </button>
+              </div>
+              <p class="field-hint">
+                Conserve este mismo UUID para probar reintentos idempotentes (HTTP 200) o conflictos de datos (HTTP 409).
+              </p>
+            </div>
+          </div>
+
+          <!-- Bloque 2: Jurisdicción y Sector -->
+          <div class="section-block">
+            <div class="section-title">
+              <span class="step-num">2</span>
+              <span>Jurisdicción y sectorización</span>
+            </div>
+
+            <div class="two-cols">
+              <div class="field-group">
+                <label for="distrito">Distrito <span class="req">*</span></label>
+                <select id="distrito" name="distrito" required>
+                  <option value="MIRAFLORES">MIRAFLORES (Jurisdicción activa)</option>
+                  <option value="SURQUILLO">SURQUILLO (Fuera de jurisdicción)</option>
+                  <option value="OTRO">OTRO (Fuera de jurisdicción)</option>
+                </select>
+              </div>
+
+              <div class="field-group" id="sectorGroup">
+                <label for="sector">Sector operativo <span class="req">*</span></label>
+                <select id="sector" name="sector">
+                  <option value="M01">M01 · Sector de prueba 1 (Habilitado)</option>
+                  <option value="M02">M02 · Sector de prueba 2 (Habilitado)</option>
+                  <option value="M03">M03 · Sector de prueba 3 (Inactivo)</option>
+                  <option value="">— Sin sector / Vacío —</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="jurisdictionNotice" class="inline-notice hidden">
+              Para distritos distintos a <strong>MIRAFLORES</strong>, el campo sector se omite automáticamente y el servidor responderá con <code>422 FUERA_DE_JURISDICCION</code>.
+            </div>
+          </div>
+
+          <!-- Bloque 3: Tipología y Detalle de Incidencia -->
+          <div class="section-block">
+            <div class="section-title">
+              <span class="step-num">3</span>
+              <span>Clasificación y detalle del reporte</span>
+            </div>
+
+            <div class="field-group">
+              <label>Categoría de limpieza pública <span class="req">*</span></label>
+              <div class="category-cards" role="radiogroup" aria-label="Categoría">
+                <label class="cat-card active" data-cat="ACUMULACION">
+                  <input type="radio" name="categoriaRadio" value="ACUMULACION" checked />
+                  <span class="cat-title">ACUMULACION</span>
+                  <span class="cat-desc">Bolsas o residuos agrupados en vía pública (1–50 bolsas).</span>
+                </label>
+
+                <label class="cat-card" data-cat="OMISION_RECOJO">
+                  <input type="radio" name="categoriaRadio" value="OMISION_RECOJO" />
+                  <span class="cat-title">OMISION_RECOJO</span>
+                  <span class="cat-desc">Punto de recolección no atendido en horario habitual.</span>
+                </label>
+
+                <label class="cat-card" data-cat="VOLUMINOSO">
+                  <input type="radio" name="categoriaRadio" value="VOLUMINOSO" />
+                  <span class="cat-title">VOLUMINOSO</span>
+                  <span class="cat-desc">Muebles, enseres o desmonte que requieren recojo especial.</span>
+                </label>
+              </div>
+              <!-- Select oculto sincronizado para mantener compatibilidad -->
+              <select id="categoria" name="categoria" class="sr-only" aria-hidden="true" tabindex="-1">
+                <option value="ACUMULACION" selected>ACUMULACION</option>
+                <option value="OMISION_RECOJO">OMISION_RECOJO</option>
+                <option value="VOLUMINOSO">VOLUMINOSO</option>
+              </select>
+            </div>
+
+            <div class="two-cols">
+              <div class="field-group" id="bolsasGroup">
+                <label for="bolsas">Cantidad de bolsas (1 a 50) <span class="req">*</span></label>
+                <div class="stepper-input">
+                  <button type="button" class="step-btn" id="btnBolsasMinus" aria-label="Disminuir bolsas">−</button>
+                  <input type="number" id="bolsas" name="bolsas" min="1" max="50" step="1" value="4" />
+                  <button type="button" class="step-btn" id="btnBolsasPlus" aria-label="Aumentar bolsas">+</button>
+                </div>
+                <p class="field-hint">≥ 5 bolsas eleva la prioridad a <strong>ALTA</strong> (plazo 12 h).</p>
+              </div>
+
+              <div class="field-group">
+                <label>Condición de tránsito peatonal</label>
+                <label class="toggle-card" for="obstruccion">
+                  <input type="checkbox" id="obstruccion" name="obstruccion" />
+                  <span class="toggle-switch"></span>
+                  <span class="toggle-copy">
+                    <strong>Obstrucción peatonal</strong>
+                    <small>Impide el paso peatonal (prioridad URGENTE · 4 h)</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="referencia">Referencia de ubicación <span class="req">*</span></label>
+                <span class="counter-pill" id="refCounter">0 / 120 (mín. 5)</span>
+              </div>
+              <input
+                type="text"
+                id="referencia"
+                name="referencia"
+                maxlength="120"
+                placeholder="Ej. Av. José Larco cuadra 8 frente al parque central"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="descripcion">Descripción operativa <span class="req">*</span></label>
+                <span class="counter-pill" id="descCounter">0 / 200 (mín. 15)</span>
+              </div>
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="3"
+                maxlength="200"
+                placeholder="Describa el tipo de residuo, volumen aproximado y estado en la acera (sin datos personales)..."
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Bloque 4: Endpoint n8n -->
+          <div class="section-block endpoint-block">
+            <div class="section-title">
+              <span class="step-num">4</span>
+              <span>Conexión con el Webhook de n8n</span>
+            </div>
+            <div class="field-group">
+              <label for="webhookUrl">URL activa del Webhook (POST) <span class="req">*</span></label>
+              <input
+                type="url"
+                id="webhookUrl"
+                name="webhookUrl"
+                placeholder="https://sebastianromero2.app.n8n.cloud/webhook/reportes-miraflores"
+                required
+              />
+            </div>
+          </div>
+
+          <div id="clientError" class="alert-box error hidden" role="alert"></div>
+
+          <div class="submit-row">
+            <button type="submit" id="btnSubmit" class="btn-submit">
+              <span>Enviar reporte al servidor</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- COLUMNA DERECHA: SIMULACIÓN EN VIVO + RESPUESTA DEL SERVIDOR -->
+      <aside class="side-column">
+        <!-- Tarjeta 1: Simulador de Reglas y Extra Novedoso -->
+        <section class="card preview-card">
+          <div class="preview-header">
+            <span class="preview-tag">MOTOR DE REGLAS · VISTA PREVIA</span>
+            <h3>Evaluación estimada antes del envío</h3>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-item">
+              <span class="kpi-label">Prioridad esperada</span>
+              <span class="kpi-value badge-priority normal" id="prevPrioridad">NORMAL</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">Plazo máximo</span>
+              <span class="kpi-value" id="prevPlazo">24 horas</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">Cola operativa</span>
+              <span class="kpi-value mono-sm" id="prevCola">LIMPIEZA_PUBLICA</span>
+            </div>
+            <div class="kpi-item">
+              <span class="kpi-label">Riesgo operativo (Extra)</span>
+              <span class="kpi-value badge-risk bajo" id="prevRiesgo">BAJO</span>
+            </div>
+          </div>
+
+          <div class="rule-explanation" id="prevReglaTexto">
+            Regla #4 aplicada: caso estándar admitido en Miraflores sin obstrucción ni volumen especial.
+          </div>
+
+          <div class="fingerprint-box">
+            <span class="fp-label">Huella de incidencia (Deduplicación de zona):</span>
+            <code id="prevHuella">M01|ACUMULACION|SIN-REFERENCIA</code>
+          </div>
+        </section>
+
+        <!-- Tarjeta 2: Resultado real de n8n / Supabase -->
+        <section class="card response-card" id="resultBox">
+          <div class="response-header">
+            <div>
+              <span class="preview-tag">RESPUESTA DEL SERVIDOR (N8N)</span>
+              <h3>Ticket y estado de persistencia</h3>
+            </div>
+            <span class="http-pill idle" id="httpStatusBadge">EN ESPERA</span>
+          </div>
+
+          <!-- Resumen visual del ticket cuando responde 200/201 o error -->
+          <div id="ticketVisual" class="ticket-visual empty-state">
+            Complete el formulario y pulse <strong>Enviar reporte al servidor</strong> para ver el código de reporte, estado de duplicado y respuesta JSON.
+          </div>
+
+          <!-- Inspector JSON crudo -->
+          <div class="json-viewer">
+            <div class="json-bar">
+              <span>Payload / Respuesta JSON</span>
+              <button type="button" id="btnCopyJson" class="mini-copy">Copiar JSON</button>
+            </div>
+            <pre id="resultOutput">{
+  "estado": "Esperando primer envío...",
+  "nota": "No se almacenan credenciales en el cliente"
+}</pre>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Universidad de Ciencias y Humanidades (UCH) · Ingeniería de Sistemas e Informática · Caso Académico: Limpieza Pública Miraflores</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
